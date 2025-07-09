@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.useBookRoute = void 0;
+const express_1 = require("express");
+const book_controller_1 = require("./book.controller");
+exports.useBookRoute = (0, express_1.Router)();
+exports.useBookRoute.post("/", book_controller_1.bookController.postBook);
+exports.useBookRoute.get("/:bookId", book_controller_1.bookController.getBookById);
+exports.useBookRoute.put("/:bookId", book_controller_1.bookController.updateBook);
+exports.useBookRoute.delete("/:bookId", book_controller_1.bookController.deleteBook);
+exports.useBookRoute.get("/", book_controller_1.bookController.getBook);
